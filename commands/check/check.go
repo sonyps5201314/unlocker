@@ -58,6 +58,23 @@ func main() {
 	patchFlag, patchStatus, hash256 = vmwpatch.IsGOSPatched(v.PathVMwareBase)
 	fmt.Printf("Patch Status: %s (%d)\nSHA256: %s\n", patchStatus, patchFlag, hash256)
 
+	patchFlag, patchStatus, hash256 = vmwpatch.IsEasyInstallPatched(v.PathVMwareBase)
+	fmt.Printf("Easy Install Patch Status: %s (%d)\nSHA256: %s\n", patchStatus, patchFlag, hash256)
+
+	if v.PathVMwareCUI != "" {
+		if _, err := os.Stat(v.PathVMwareCUI); err == nil {
+			patchFlag, patchStatus, hash256 = vmwpatch.IsCUIToolsISOPatched(v.PathVMwareCUI)
+			fmt.Printf("Easy Install Tools ISO Patch Status: %s (%d)\nSHA256: %s\n", patchStatus, patchFlag, hash256)
+		}
+	}
+
+	if v.PathStorePwd != "" {
+		if _, err := os.Stat(v.PathStorePwd); err == nil {
+			patchFlag, patchStatus, hash256 = vmwpatch.IsStorePwdPatched(v.PathStorePwd)
+			fmt.Printf("StorePwd Patch Status: %s (%d)\nSHA256: %s\n", patchStatus, patchFlag, hash256)
+		}
+	}
+
 	waitExit()
 	return
 }

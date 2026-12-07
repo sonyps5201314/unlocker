@@ -2,7 +2,7 @@
 VERSION      := $(shell cat VERSION)
 VERSION_FLAT := $(shell cat VERSION | tr -d '.')
 
-COMMANDS := check relock unlock dumpsmc hostcaps patchgos patchsmc patchvmkctl
+COMMANDS := check relock unlock dumpsmc hostcaps patcheasyinstall patchgos patchsmc patchvmkctl
 
 BUILD_WIN  := build/windows
 BUILD_LIN  := build/linux

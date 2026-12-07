@@ -1,2 +1,2 @@
 package vmwpatch
-const VERSION = "4.2.8"
+const VERSION = "4.2.9"

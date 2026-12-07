@@ -77,18 +77,75 @@ func main() {
 					fmt.Println(smc.FileToPatch, "already patched, skipping")
 				}
 			case gos := <-patchGos:
-				p, _, _ := vmwpatch.IsGOSPatched(gos.FileToPatch)
-				if p == 0 {
+				gosFlag, _, _ := vmwpatch.IsGOSPatched(gos.FileToPatch)
+				eiFlag, eiStatus, _ := vmwpatch.IsEasyInstallPatched(gos.FileToPatch)
+				if gosFlag != 0 && eiFlag != 0 {
+					fmt.Printf("%s already patched, skipping (Easy Install: %s)\n", gos.FileToPatch, eiStatus)
+				} else {
 					fmt.Println("Patching", gos.FileToPatch)
 					backupSuccessful := gos.Backup()
 					if !backupSuccessful {
 						fmt.Println(gos.BackupLocation, "already exists, skipping backup, still patching")
 					}
-					unpatched, patched := vmwpatch.PatchGOS(gos.FileToPatch)
-					vmwpatch.WriteHashes(gos.BackupLocation, unpatched, patched)
+					var unpatched, patched string
+					if gosFlag == 0 {
+						unpatched, patched = vmwpatch.PatchGOS(gos.FileToPatch)
+					} else {
+						fmt.Println(gos.FileToPatch, "GOS table already patched, skipping")
+					}
+					if eiFlag == 0 {
+						eiUnpatched, eiPatched := vmwpatch.PatchEasyInstall(gos.FileToPatch)
+						if unpatched == "" {
+							unpatched = eiUnpatched
+						}
+						patched = eiPatched
+					} else {
+						fmt.Printf("%s Easy Install status: %s, skipping\n", gos.FileToPatch, eiStatus)
+					}
+					if patched != "" {
+						vmwpatch.WriteHashes(gos.BackupLocation, unpatched, patched)
+					}
 					fmt.Println()
-				} else {
-					fmt.Println(gos.FileToPatch, "already patched, skipping")
+				}
+				if v.PathVMwareCUI != "" {
+					cuiFlag, cuiStatus, _ := vmwpatch.IsCUIToolsISOPatched(v.PathVMwareCUI)
+					switch cuiFlag {
+					case 0:
+						fmt.Println("Patching", v.PathVMwareCUI)
+						cuiOp := &vmwpatch.PatchOperation{FileToPatch: v.PathVMwareCUI, BackupLocation: v.BackVMwareCUI}
+						if !cuiOp.Backup() {
+							fmt.Println(cuiOp.BackupLocation, "already exists, skipping backup, still patching")
+						}
+						unpatched, patched := vmwpatch.PatchCUIToolsISO(v.PathVMwareCUI)
+						vmwpatch.WriteHashes(cuiOp.BackupLocation, unpatched, patched)
+						fmt.Println()
+					case 1:
+						fmt.Println(v.PathVMwareCUI, "already patched, skipping")
+					default:
+						if cuiStatus != "NotFound" {
+							fmt.Printf("%s Easy Install Tools ISO status: %s, skipping\n", v.PathVMwareCUI, cuiStatus)
+						}
+					}
+				}
+				if v.PathStorePwd != "" {
+					spFlag, spStatus, _ := vmwpatch.IsStorePwdPatched(v.PathStorePwd)
+					switch spFlag {
+					case 0:
+						fmt.Println("Patching", v.PathStorePwd)
+						spOp := &vmwpatch.PatchOperation{FileToPatch: v.PathStorePwd, BackupLocation: v.BackStorePwd}
+						if !spOp.Backup() {
+							fmt.Println(spOp.BackupLocation, "already exists, skipping backup, still patching")
+						}
+						unpatched, patched := vmwpatch.PatchStorePwd(v.PathStorePwd)
+						vmwpatch.WriteHashes(spOp.BackupLocation, unpatched, patched)
+						fmt.Println()
+					case 1:
+						fmt.Println(v.PathStorePwd, "already patched, skipping")
+					default:
+						if spStatus != "NotFound" {
+							fmt.Printf("%s status: %s, skipping\n", v.PathStorePwd, spStatus)
+						}
+					}
 				}
 			case <-done:
 				fmt.Println("Patching Complete!")

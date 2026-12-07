@@ -11,3 +11,7 @@
 /dist/windows/patchgos.exe
 /dist/windows/patchsmc.exe
 /dist/windows/patchvmkctl.exe
+/tools/storepwd/obj/
+/tools/storepwd/bin/
+/tools/storepwd/.vs/
+*.vcxproj.user

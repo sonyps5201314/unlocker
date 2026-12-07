@@ -27,6 +27,7 @@ var commands = []string{
 	"unlock",
 	"dumpsmc",
 	"hostcaps",
+	"patcheasyinstall",
 	"patchgos",
 	"patchsmc",
 	"patchvmkctl",
