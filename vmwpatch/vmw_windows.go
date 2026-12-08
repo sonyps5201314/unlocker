@@ -151,6 +151,10 @@ func VMWInfo() *VMwareInfo {
 	v.SrcISOmacOS = filepath.Join(v.BasePath, "iso", "darwin.iso")
 	v.DstISOMacOSX = filepath.Join(v.InstallDir, "darwinPre15.iso")
 	v.DstISOmacOS = filepath.Join(v.InstallDir, "darwin.iso")
+	v.SrcISOWinPreVista = filepath.Join(v.BasePath, "iso", "winPreVista.iso")
+	v.DstISOWinPreVista = filepath.Join(v.InstallDir, "winPreVista.iso")
+	v.SrcISOWinX86 = filepath.Join(v.BasePath, "iso", "windows-x86.iso")
+	v.DstISOWinX86 = filepath.Join(v.InstallDir, "windows-x86.iso")
 	return v
 }
 

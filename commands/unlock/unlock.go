@@ -169,6 +169,8 @@ func main() {
 	if err != nil {
 		fmt.Println("Error copying darwin.iso")
 	}
+	_ = vmwpatch.EnsureWinPreVistaISO(v.SrcISOWinPreVista, v.DstISOWinPreVista)
+	_ = vmwpatch.EnsureWinX86ISO(v.SrcISOWinX86, v.DstISOWinX86)
 
 	// Start all VMW services and tasks on Windows
 	vmwpatch.VMWStart(v)

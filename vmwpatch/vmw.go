@@ -38,10 +38,14 @@ type VMwareInfo struct {
 	PathVMwareBase string
 	PathVMwareCUI  string
 	PathStorePwd   string
-	SrcISOmacOS    string
-	SrcISOMacOSX   string
-	DstISOmacOS    string
-	DstISOMacOSX   string
+	SrcISOmacOS       string
+	SrcISOMacOSX      string
+	DstISOmacOS       string
+	DstISOMacOSX      string
+	SrcISOWinPreVista string
+	DstISOWinPreVista string
+	SrcISOWinX86      string
+	DstISOWinX86      string
 	BackDir        string
 	BackVMXDefault string
 	BackVMXDebug   string

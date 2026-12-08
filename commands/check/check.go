@@ -75,6 +75,21 @@ func main() {
 		}
 	}
 
+	if v.DstISOWinPreVista != "" {
+		if ok, sz := vmwpatch.CheckToolsISOStatus(v.DstISOWinPreVista); ok {
+			fmt.Printf("winPreVista.iso: Present (%d bytes)\n", sz)
+		} else {
+			fmt.Printf("winPreVista.iso: Missing (default: %s)\n", vmwpatch.WinPreVistaISOURLYorkWaugh)
+		}
+	}
+	if v.DstISOWinX86 != "" {
+		if ok, sz := vmwpatch.CheckToolsISOStatus(v.DstISOWinX86); ok {
+			fmt.Printf("windows-x86.iso: Present (%d bytes)\n", sz)
+		} else {
+			fmt.Printf("windows-x86.iso: Missing (optional, for 32-bit Vista/7/8/10 Tools; default: %s)\n", vmwpatch.WinX86ISOURLYorkWaugh)
+		}
+	}
+
 	waitExit()
 	return
 }
