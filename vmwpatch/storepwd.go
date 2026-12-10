@@ -46,15 +46,11 @@ func IsStorePwdPatched(filename string) (int, string, string) {
 		return 1, "Patched", hash256
 	}
 
-	machine, subsysMaj, subsysMin, ok := parsePEArchAndSubsys(contents)
+	machine, _, _, ok := parsePEArchAndSubsys(contents)
 	if !ok {
 		return 2, "Unknown", hash256
 	}
 
-	// 已是 32 位且子系统版本 <= 5.0（兼容 Win2000+）视为已兼容
-	if machine == peMachineI386 && (subsysMaj < 5 || (subsysMaj == 5 && subsysMin == 0)) {
-		return 1, "Patched", hash256
-	}
 	if machine == peMachineAMD64 || machine == peMachineI386 {
 		return 0, "Unpatched", hash256
 	}

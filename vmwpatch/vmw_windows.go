@@ -134,12 +134,14 @@ func VMWInfo() *VMwareInfo {
 	v.VMwareBase = "vmwarebase.dll"
 	v.VMwareCUI = "vmwarecui.dll"
 	v.StorePwd = "storePwd.exe"
+	v.UnattendTxt = "unattend.txt"
 	v.PathVMXDefault = filepath.Join(v.InstallDir64, v.VMXDefault)
 	v.PathVMXDebug = filepath.Join(v.InstallDir64, v.VMXDebug)
 	v.PathVMXStats = filepath.Join(v.InstallDir64, v.VMXStats)
 	v.PathVMwareBase = filepath.Join(v.InstallDir, v.VMwareBase)
 	v.PathVMwareCUI = filepath.Join(v.InstallDir, v.VMwareCUI)
 	v.PathStorePwd = filepath.Join(v.InstallDir, "Resources", v.StorePwd)
+	v.PathUnattendTxt = filepath.Join(v.InstallDir, "Resources", v.UnattendTxt)
 	v.BackDir = filepath.Join(v.BasePath, "backup", v.ProductVersion)
 	v.BackVMXDefault = filepath.Join(v.BackDir, v.VMXDefault)
 	v.BackVMXDebug = filepath.Join(v.BackDir, v.VMXDebug)
@@ -147,6 +149,7 @@ func VMWInfo() *VMwareInfo {
 	v.BackVMwareBase = filepath.Join(v.BackDir, v.VMwareBase)
 	v.BackVMwareCUI = filepath.Join(v.BackDir, v.VMwareCUI)
 	v.BackStorePwd = filepath.Join(v.BackDir, v.StorePwd)
+	v.BackUnattendTxt = filepath.Join(v.BackDir, v.UnattendTxt)
 	v.SrcISOMacOSX = filepath.Join(v.BasePath, "iso", "darwinPre15.iso")
 	v.SrcISOmacOS = filepath.Join(v.BasePath, "iso", "darwin.iso")
 	v.DstISOMacOSX = filepath.Join(v.InstallDir, "darwinPre15.iso")

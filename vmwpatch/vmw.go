@@ -32,12 +32,14 @@ type VMwareInfo struct {
 	VMwareBase     string
 	VMwareCUI      string
 	StorePwd       string
+	UnattendTxt    string
 	PathVMXDefault string
 	PathVMXDebug   string
 	PathVMXStats   string
 	PathVMwareBase string
 	PathVMwareCUI  string
 	PathStorePwd   string
+	PathUnattendTxt string
 	SrcISOmacOS       string
 	SrcISOMacOSX      string
 	DstISOmacOS       string
@@ -53,6 +55,7 @@ type VMwareInfo struct {
 	BackVMwareBase string
 	BackVMwareCUI  string
 	BackStorePwd   string
+	BackUnattendTxt string
 }
 
 type PatchOperation struct {
@@ -112,6 +115,14 @@ func (v *VMwareInfo) Restore() {
 	if v.BackStorePwd != "" && v.PathStorePwd != "" {
 		if _, err := os.Stat(v.BackStorePwd); err == nil {
 			err = DelFile(v.BackStorePwd, v.PathStorePwd)
+			if err != nil {
+				panic(err)
+			}
+		}
+	}
+	if v.BackUnattendTxt != "" && v.PathUnattendTxt != "" {
+		if _, err := os.Stat(v.BackUnattendTxt); err == nil {
+			err = DelFile(v.BackUnattendTxt, v.PathUnattendTxt)
 			if err != nil {
 				panic(err)
 			}
