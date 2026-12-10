@@ -82,6 +82,13 @@ func main() {
 		}
 	}
 
+	if v.PathUnattendCmd != "" {
+		if _, err := os.Stat(v.PathUnattendCmd); err == nil {
+			patchFlag, patchStatus, hash256 = vmwpatch.IsUnattendCmdPatched(v.PathUnattendCmd)
+			fmt.Printf("UnattendCmd Patch Status: %s (%d)\nSHA256: %s\n", patchStatus, patchFlag, hash256)
+		}
+	}
+
 	if v.DstISOWinPreVista != "" {
 		if ok, sz := vmwpatch.CheckToolsISOStatus(v.DstISOWinPreVista); ok {
 			fmt.Printf("winPreVista.iso: Present (%d bytes)\n", sz)

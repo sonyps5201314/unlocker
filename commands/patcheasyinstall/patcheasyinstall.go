@@ -17,7 +17,7 @@ func main() {
 
 	var filename string
 	if len(os.Args) < 2 {
-		fmt.Printf("Please pass a file name (vmwarebase.dll, vmwarecui.dll, storePwd.exe or unattend.txt)!\n")
+		fmt.Printf("Please pass a file name (vmwarebase.dll, vmwarecui.dll, storePwd.exe, unattend.txt or unattend.cmd)!\n")
 		return
 	}
 	filename = os.Args[1]
@@ -26,6 +26,7 @@ func main() {
 	baseName := filepath.Base(filename)
 	isStorePwd := strings.EqualFold(baseName, "storePwd.exe")
 	isUnattendTxt := strings.EqualFold(baseName, "unattend.txt")
+	isUnattendCmd := strings.EqualFold(baseName, "unattend.cmd")
 	isCUI := strings.EqualFold(baseName, "vmwarecui.dll")
 	var patchFlag int
 	var hash256 string
@@ -34,6 +35,8 @@ func main() {
 		patchFlag, _, hash256 = vmwpatch.IsStorePwdPatched(filename)
 	case isUnattendTxt:
 		patchFlag, _, hash256 = vmwpatch.IsUnattendTxtPatched(filename)
+	case isUnattendCmd:
+		patchFlag, _, hash256 = vmwpatch.IsUnattendCmdPatched(filename)
 	case isCUI:
 		patchFlag, _, hash256 = vmwpatch.IsCUIToolsISOPatched(filename)
 	default:
@@ -48,6 +51,8 @@ func main() {
 			unpatched, patched = vmwpatch.PatchStorePwd(filename)
 		case isUnattendTxt:
 			unpatched, patched = vmwpatch.PatchUnattendTxt(filename)
+		case isUnattendCmd:
+			unpatched, patched = vmwpatch.PatchUnattendCmd(filename)
 		case isCUI:
 			unpatched, patched = vmwpatch.PatchCUIToolsISO(filename)
 		default:

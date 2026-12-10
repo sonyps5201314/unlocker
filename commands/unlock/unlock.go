@@ -167,6 +167,26 @@ func main() {
 						}
 					}
 				}
+				if v.PathUnattendCmd != "" {
+					ucFlag, ucStatus, _ := vmwpatch.IsUnattendCmdPatched(v.PathUnattendCmd)
+					switch ucFlag {
+					case 0:
+						fmt.Println("Patching", v.PathUnattendCmd)
+						ucOp := &vmwpatch.PatchOperation{FileToPatch: v.PathUnattendCmd, BackupLocation: v.BackUnattendCmd}
+						if !ucOp.Backup() {
+							fmt.Println(ucOp.BackupLocation, "already exists, skipping backup, still patching")
+						}
+						unpatched, patched := vmwpatch.PatchUnattendCmd(v.PathUnattendCmd)
+						vmwpatch.WriteHashes(ucOp.BackupLocation, unpatched, patched)
+						fmt.Println()
+					case 1:
+						fmt.Println(v.PathUnattendCmd, "already patched, skipping")
+					default:
+						if ucStatus != "NotFound" {
+							fmt.Printf("%s status: %s, skipping\n", v.PathUnattendCmd, ucStatus)
+						}
+					}
+				}
 			case <-done:
 				fmt.Println("Patching Complete!")
 				return
